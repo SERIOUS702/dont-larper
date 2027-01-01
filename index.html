@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -53,7 +52,6 @@
       transition: background 0.6s ease;
     }
 
-    /* Subtle comic-book halftone dot overlay for vibrant Marvel feel */
     .bg-comic {
       background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: 22px 22px;
@@ -90,12 +88,8 @@
       overflow: hidden;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
-    .btn-luxury:hover {
-      transform: translateY(-2px);
-    }
-    .btn-luxury:active {
-      transform: translateY(1px) scale(0.98);
-    }
+    .btn-luxury:hover { transform: translateY(-2px); }
+    .btn-luxury:active { transform: translateY(1px) scale(0.98); }
 
     .poster-card {
       position: relative;
@@ -111,47 +105,14 @@
       transition: transform 0.7s ease;
       pointer-events: none;
     }
-    .poster-card:hover::after {
-      transform: translateX(100%);
-    }
+    .poster-card:hover::after { transform: translateX(100%); }
 
-    /* Hero category themes applied on <body> */
-    body.theme-home {
-      --theme-bg-1: rgba(226, 54, 54, 0.34);
-      --theme-bg-2: rgba(37, 99, 235, 0.34);
-      --theme-bg-3: #170a1c;
-      --theme-accent: #facc15;
-    }
-    body.theme-boxOffice { /* Iron Man */
-      --theme-bg-1: rgba(220, 38, 38, 0.42);
-      --theme-bg-2: rgba(245, 158, 11, 0.32);
-      --theme-bg-3: #2a070b;
-      --theme-accent: #fbbf24;
-    }
-    body.theme-tickets { /* Captain America */
-      --theme-bg-1: rgba(29, 78, 216, 0.44);
-      --theme-bg-2: rgba(220, 38, 38, 0.30);
-      --theme-bg-3: #091538;
-      --theme-accent: #93c5fd;
-    }
-    body.theme-rating { /* Thor */
-      --theme-bg-1: rgba(2, 132, 199, 0.42);
-      --theme-bg-2: rgba(250, 204, 21, 0.25);
-      --theme-bg-3: #071936;
-      --theme-accent: #38bdf8;
-    }
-    body.theme-mixed { /* Doctor Strange / Scarlet Witch */
-      --theme-bg-1: rgba(147, 51, 234, 0.44);
-      --theme-bg-2: rgba(225, 29, 72, 0.34);
-      --theme-bg-3: #1e0836;
-      --theme-accent: #f472b6;
-    }
-    body.theme-budget { /* Hulk */
-      --theme-bg-1: rgba(5, 150, 105, 0.40);
-      --theme-bg-2: rgba(126, 34, 206, 0.30);
-      --theme-bg-3: #05261a;
-      --theme-accent: #34d399;
-    }
+    body.theme-home { --theme-bg-1: rgba(226, 54, 54, 0.34); --theme-bg-2: rgba(37, 99, 235, 0.34); --theme-bg-3: #170a1c; --theme-accent: #facc15; }
+    body.theme-boxOffice { --theme-bg-1: rgba(220, 38, 38, 0.42); --theme-bg-2: rgba(245, 158, 11, 0.32); --theme-bg-3: #2a070b; --theme-accent: #fbbf24; }
+    body.theme-tickets { --theme-bg-1: rgba(29, 78, 216, 0.44); --theme-bg-2: rgba(220, 38, 38, 0.30); --theme-bg-3: #091538; --theme-accent: #93c5fd; }
+    body.theme-rating { --theme-bg-1: rgba(2, 132, 199, 0.42); --theme-bg-2: rgba(250, 204, 21, 0.25); --theme-bg-3: #071936; --theme-accent: #38bdf8; }
+    body.theme-mixed { --theme-bg-1: rgba(147, 51, 234, 0.44); --theme-bg-2: rgba(225, 29, 72, 0.34); --theme-bg-3: #1e0836; --theme-accent: #f472b6; }
+    body.theme-budget { --theme-bg-1: rgba(5, 150, 105, 0.40); --theme-bg-2: rgba(126, 34, 206, 0.30); --theme-bg-3: #05261a; --theme-accent: #34d399; }
 
     @keyframes vsPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.45), 0 0 22px rgba(0, 0, 0, 0.7); }
@@ -204,23 +165,15 @@
 </head>
 <body class="theme-home bg-comic flex flex-col min-h-screen text-sm">
 
-  <!-- ================= HEADER (hidden on full-screen login) ================= -->
+  <!-- ================= HEADER ================= -->
   <header id="appHeader" class="hidden w-full sticky top-0 z-40 glass border-b border-white/15">
     <div class="max-w-6xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
-      <!-- Brand Logo + SERIOUS Emblem -->
       <button onclick="goHome()" class="flex items-center gap-2 group text-right focus:outline-none shrink-0">
         <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg overflow-hidden border border-blue-400/60 shadow-md group-hover:scale-105 transition shrink-0 relative bg-[#0b2478]">
           <img src="28896.png" alt="SERIOUS" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <svg viewBox="0 0 100 100" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sgH" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0b2478"/>
-                <stop offset="55%" stop-color="#1e40af"/>
-                <stop offset="100%" stop-color="#5b8def"/>
-              </linearGradient>
-            </defs>
-            <rect width="100" height="100" fill="url(#sgH)"/>
-            <path d="M12 45 L39 51 L31 41 L56 46 L50 35 L90 55 L63 49 L70 59 L44 54 L50 65 Z" fill="#050507" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect width="100" height="100" fill="#1e40af"/>
+            <path d="M12 45 L39 51 L31 41 L56 46 L50 35 L90 55 L63 49 L70 59 L44 54 L50 65 Z" fill="#050507"/>
           </svg>
         </div>
         <div>
@@ -234,7 +187,6 @@
         </div>
       </button>
 
-      <!-- Live Stats (shown in game) -->
       <div id="headerStats" class="hidden items-center gap-1.5">
         <div id="headerStreakPill" class="glass-light px-2.5 py-1 rounded-lg flex items-center gap-1">
           <span class="text-xs">🔥</span>
@@ -246,8 +198,12 @@
         </div>
       </div>
 
-      <!-- Actions -->
       <div class="flex items-center gap-1.5">
+        <button id="exitCategoryBtn" onclick="requestExitCategory()" class="hidden px-2.5 h-8 rounded-lg bg-red-500/20 hover:bg-red-500/35 border border-red-400/50 text-red-200 text-xs font-bold flex items-center gap-1 transition">
+          <span>✕</span>
+          <span>خروج</span>
+        </button>
+
         <a href="https://www.tiktok.com/@serious702iii?_r=1&_t=ZS-9Cf1BEoK6fE" target="_blank" rel="noopener noreferrer" title="تيك توك SERIOUS"
           class="px-2 h-8 rounded-lg bg-black/70 hover:bg-black border border-white/20 hover:border-amber-300/60 text-white text-xs font-bold flex items-center gap-1 transition shrink-0">
           <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -286,29 +242,40 @@
     </div>
   </header>
 
-  <!-- ================= TOAST / SPEECH BUBBLE ================= -->
+  <!-- ================= TOAST ================= -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl glass border border-amber-400/50 text-xs sm:text-sm font-bold text-white shadow-2xl text-center max-w-[90vw]"></div>
+
+  <!-- ================= EXIT CATEGORY MODAL ================= -->
+  <div id="exitCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass rounded-3xl w-full max-w-sm p-5 border border-red-400/40 shadow-2xl pop-in text-center">
+      <div class="text-3xl mb-1.5">🚪</div>
+      <h3 class="font-changa font-extrabold text-lg text-white mb-1">تبي تطلع من الكاتاقوري؟</h3>
+      <p class="text-xs text-slate-300 mb-4">تقدر تحفظ نقاطك الحالية في الصدارة قبل الرجوع للقائمة.</p>
+      <div class="flex flex-col gap-2">
+        <button onclick="confirmExitCategory(true)" class="btn-luxury w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-xs sm:text-sm">
+          حفظ النتيجة والخروج ✓
+        </button>
+        <button onclick="confirmExitCategory(false)" class="btn-luxury w-full py-2.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 font-bold text-xs sm:text-sm">
+          خروج بدون حفظ
+        </button>
+        <button onclick="closeExitCategoryModal()" class="btn-luxury w-full py-2 rounded-xl glass-light text-slate-200 font-bold text-xs">
+          إلغاء
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= 1. FULL-SCREEN LOGIN / ENTRY PAGE ================= -->
   <section id="loginScreen" class="flex-1 flex flex-col items-center justify-center px-4 py-6 min-h-screen">
     <div class="w-full max-w-md glass rounded-3xl p-6 sm:p-7 border border-white/20 shadow-[0_20px_60px_rgba(0,0,0,0.55)] fade-up relative overflow-hidden">
-      <!-- Top vibrant Marvel accent bar -->
       <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-red-500 via-amber-400 to-blue-500"></div>
 
-      <!-- Developer Emblem + Title -->
       <div class="text-center mb-5 mt-1">
         <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden border-2 border-blue-400/70 shadow-lg shadow-blue-900/50 mb-3 bg-[#0b2478]">
           <img src="28896.png" alt="شعار SERIOUS" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
           <svg viewBox="0 0 100 100" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="sgL" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0b2478"/>
-                <stop offset="55%" stop-color="#1e40af"/>
-                <stop offset="100%" stop-color="#5b8def"/>
-              </linearGradient>
-            </defs>
-            <rect width="100" height="100" fill="url(#sgL)"/>
-            <path d="M12 45 L39 51 L31 41 L56 46 L50 35 L90 55 L63 49 L70 59 L44 54 L50 65 Z" fill="#050507" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+            <rect width="100" height="100" fill="#1e40af"/>
+            <path d="M12 45 L39 51 L31 41 L56 46 L50 35 L90 55 L63 49 L70 59 L44 54 L50 65 Z" fill="#050507"/>
           </svg>
         </div>
 
@@ -321,11 +288,11 @@
         </p>
       </div>
 
-      <!-- Logged-in quick state -->
       <div id="loginScreenActive" class="hidden space-y-3 mb-3">
         <div class="rounded-2xl bg-emerald-500/15 border border-emerald-400/40 p-3.5 text-center">
           <div class="text-[11px] text-emerald-200">أنت مسجّل الدخول باسم</div>
           <div id="activeUserDisplay" class="font-changa font-bold text-xl text-white mt-0.5"></div>
+          <div id="activeEmailDisplay" class="text-[11px] text-emerald-300/90 mt-0.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <button onclick="enterHomeFromLogin()" class="btn-luxury py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-amber-500 text-white font-bold text-xs sm:text-sm shadow-lg">
@@ -337,12 +304,17 @@
         </div>
       </div>
 
-      <!-- Login / Guest Form -->
       <div id="loginScreenForm" class="space-y-3.5">
         <div>
           <label class="block text-xs font-bold text-slate-100 mb-1.5">سجّل دخولك باسمك لدخول لائحة الصدارة 🏆</label>
-          <input id="loginNameInput" type="text" maxlength="20" placeholder="اكتب اسمك أو لقبك (مثال: أبو فهد)"
+          <input id="loginNameInput" type="text" maxlength="20" placeholder="اكتب اسمك أو لقبك (مثال: ساري)"
             class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/20 focus:border-amber-400 focus:outline-none text-white placeholder-slate-400 text-xs sm:text-sm font-bold" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 mb-1">البريد الإلكتروني (اختياري لحفظ الهوية)</label>
+          <input id="loginEmailInput" type="email" maxlength="80" placeholder="name@example.com"
+            class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 focus:border-blue-400 focus:outline-none text-white placeholder-slate-500 text-xs" />
         </div>
 
         <button onclick="loginFromEntry()" class="btn-luxury w-full py-2.5 rounded-xl bg-gradient-to-r from-red-600 via-red-500 to-amber-500 hover:brightness-110 text-white font-changa font-bold text-sm shadow-lg shadow-red-900/40">
@@ -350,7 +322,7 @@
         </button>
 
         <p class="text-[11px] text-emerald-300/95 text-center leading-relaxed">
-          ✓ فقط الحسابات المسجّلة تظهر في لائحة الصدارة وتُحفظ نقاط الستريك الخاصة بها.
+          ✓ يتم حفظ بياناتك وأرقامك القياسية تلقائياً على جهازك وتظهر في لائحة الصدارة.
         </p>
 
         <div class="relative flex items-center justify-center my-1">
@@ -364,16 +336,10 @@
         </button>
       </div>
 
-      <!-- Developer Credit + TikTok -->
       <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-300">
-        <div>
-          تطوير: <strong class="text-blue-300 font-extrabold tracking-wide">SERIOUS</strong>
-        </div>
+        <div>تطوير: <strong class="text-blue-300 font-extrabold tracking-wide">SERIOUS</strong></div>
         <a href="https://www.tiktok.com/@serious702iii?_r=1&_t=ZS-9Cf1BEoK6fE" target="_blank" rel="noopener noreferrer"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/60 hover:bg-black border border-white/20 text-white font-bold transition">
-          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-          </svg>
           <span>@serious702iii</span>
         </a>
       </div>
@@ -397,9 +363,7 @@
         <div id="homeUserBanner" class="inline-flex items-center gap-2 px-3 py-1 rounded-xl glass-light text-xs mt-1"></div>
       </div>
 
-      <!-- Compact, Vibrant Category Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-        <!-- Iron Man Theme -->
         <button onclick="startGame('boxOffice')" class="btn-luxury rounded-2xl p-4 text-right border border-red-400/40 hover:border-amber-300 shadow-lg group flex flex-col justify-between min-h-[125px]"
           style="background: linear-gradient(135deg, rgba(185,28,28,0.65) 0%, rgba(120,53,15,0.65) 100%);">
           <div class="flex items-center justify-between gap-2">
@@ -413,7 +377,6 @@
           </div>
         </button>
 
-        <!-- Captain America Theme -->
         <button onclick="startGame('tickets')" class="btn-luxury rounded-2xl p-4 text-right border border-blue-400/45 hover:border-red-300 shadow-lg group flex flex-col justify-between min-h-[125px]"
           style="background: linear-gradient(135deg, rgba(29,78,216,0.68) 0%, rgba(153,27,27,0.58) 100%);">
           <div class="flex items-center justify-between gap-2">
@@ -427,7 +390,6 @@
           </div>
         </button>
 
-        <!-- Thor Theme -->
         <button onclick="startGame('rating')" class="btn-luxury rounded-2xl p-4 text-right border border-sky-400/45 hover:border-yellow-300 shadow-lg group flex flex-col justify-between min-h-[125px]"
           style="background: linear-gradient(135deg, rgba(3,105,161,0.72) 0%, rgba(30,58,138,0.68) 100%);">
           <div class="flex items-center justify-between gap-2">
@@ -441,7 +403,6 @@
           </div>
         </button>
 
-        <!-- Doctor Strange / Scarlet Witch Theme -->
         <button onclick="startGame('mixed')" class="btn-luxury rounded-2xl p-4 text-right border border-purple-400/45 hover:border-pink-300 shadow-lg group flex flex-col justify-between min-h-[125px]"
           style="background: linear-gradient(135deg, rgba(126,34,206,0.68) 0%, rgba(190,18,60,0.60) 100%);">
           <div class="flex items-center justify-between gap-2">
@@ -455,7 +416,6 @@
           </div>
         </button>
 
-        <!-- Hulk Theme -->
         <button onclick="startGame('budget')" class="btn-luxury rounded-2xl p-4 text-right border border-emerald-400/45 hover:border-purple-300 shadow-lg group flex flex-col justify-between min-h-[125px] sm:col-span-2 lg:col-span-2"
           style="background: linear-gradient(135deg, rgba(4,120,87,0.70) 0%, rgba(88,28,135,0.58) 100%);">
           <div class="flex items-center justify-between gap-2">
@@ -470,7 +430,6 @@
         </button>
       </div>
 
-      <!-- Compact Developer Card -->
       <div class="mt-5 glass rounded-2xl p-3.5 sm:p-4 border border-blue-400/30 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl overflow-hidden border border-blue-400/60 shrink-0 bg-[#0b2478]">
@@ -487,9 +446,6 @@
         </div>
         <a href="https://www.tiktok.com/@serious702iii?_r=1&_t=ZS-9Cf1BEoK6fE" target="_blank" rel="noopener noreferrer"
           class="btn-luxury px-3.5 py-2 rounded-xl bg-black/75 hover:bg-black border border-white/20 text-white font-bold text-xs flex items-center gap-2">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-          </svg>
           <span>تابعني على تيك توك</span>
         </a>
       </div>
@@ -497,7 +453,6 @@
 
     <!-- 3. GAME ARENA SCREEN -->
     <section id="gameScreen" class="hidden w-full max-w-5xl">
-      <!-- Mode Banner + Deck Progress -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <span id="activeModeIcon" class="text-xl">💰</span>
@@ -517,10 +472,8 @@
         </div>
       </div>
 
-      <!-- Interactive Game Personality Banner -->
       <div id="commentaryBanner" class="hidden mb-3 px-4 py-2 rounded-2xl text-center font-changa font-bold text-sm sm:text-base shadow-lg border pop-in"></div>
 
-      <!-- Comparison Arena (Compact) -->
       <div id="arenaContainer" class="relative grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 items-stretch">
         <div id="currentCard" class="poster-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between min-h-[290px] sm:min-h-[340px] border border-white/20 shadow-xl"></div>
 
@@ -573,7 +526,7 @@
 
   </main>
 
-  <!-- ================= FOOTER (hidden on full-screen login) ================= -->
+  <!-- ================= FOOTER ================= -->
   <footer id="appFooter" class="hidden w-full glass border-t border-white/10 py-3.5 px-4 mt-4">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300">
       <div class="flex items-center gap-2">
@@ -584,13 +537,10 @@
             <path d="M12 45 L39 51 L31 41 L56 46 L50 35 L90 55 L63 49 L70 59 L44 54 L50 65 Z" fill="#050507"/>
           </svg>
         </div>
-        <span>© 2026 لعبة <strong class="text-white">Don't لاربر</strong> — تطوير <strong class="text-blue-300">SERIOUS</strong></span>
+        <span>© 2027 لعبة <strong class="text-white">Don't لاربر</strong> — تطوير <strong class="text-blue-300">SERIOUS</strong></span>
       </div>
       <a href="https://www.tiktok.com/@serious702iii?_r=1&_t=ZS-9Cf1BEoK6fE" target="_blank" rel="noopener noreferrer"
         class="inline-flex items-center gap-1 text-slate-200 hover:text-amber-300 transition font-bold">
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-        </svg>
         <span>@serious702iii</span>
       </a>
     </div>
@@ -603,8 +553,8 @@
 
       <div class="text-center mb-3">
         <div class="text-2xl">🏆</div>
-        <h3 class="font-changa font-extrabold text-xl text-gold-gradient">لائحة الصدارة العالمية</h3>
-        <p class="text-[11px] text-slate-300">للحسابات المسجّلة فقط • مرتّبة حسب أعلى نقاط الستريك</p>
+        <h3 class="font-changa font-extrabold text-xl text-gold-gradient">لائحة الصدارة</h3>
+        <p class="text-[11px] text-slate-300">للحسابات المسجّلة • مرتّبة حسب أعلى نقاط الستريك</p>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-1 mb-3">
@@ -620,19 +570,53 @@
     </div>
   </div>
 
-  <!-- ================= JAVASCRIPT + FIREBASE ================= -->
+  <!-- ================= JAVASCRIPT + STORAGE + FIREBASE ================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // ---------------- FIREBASE ----------------
+    const STORAGE_KEYS = {
+      profile: 'dont_larper_profile_v2',
+      leaderboard: 'dont_larper_leaderboard_v2',
+      sound: 'dont_larper_sound_v2'
+    };
+
     let db = null, auth = null, fbUser = null;
     let leaderboardData = [];
     let lbFilter = 'all';
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'dont-larper-serious';
 
+    function loadLocalLeaderboard() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.leaderboard) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch (_) { return []; }
+    }
+
+    function saveLocalLeaderboard(rows) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.leaderboard, JSON.stringify(rows.slice(0, 100)));
+      } catch (_) {}
+    }
+
+    function mergeLeaderboardRows(remoteRows) {
+      const map = new Map();
+      [...loadLocalLeaderboard(), ...leaderboardData, ...(remoteRows || [])].forEach(item => {
+        if (!item || !item.name) return;
+        const key = `${item.name}__${item.mode || 'all'}`;
+        const prev = map.get(key);
+        if (!prev || (item.score || 0) > (prev.score || 0)) {
+          map.set(key, item);
+        }
+      });
+      leaderboardData = Array.from(map.values());
+      saveLocalLeaderboard(leaderboardData);
+      renderLeaderboard();
+    }
+
     async function initFirebase() {
+      mergeLeaderboardRows([]);
       try {
         if (typeof __firebase_config !== 'undefined') {
           const app = initializeApp(JSON.parse(__firebase_config));
@@ -648,8 +632,7 @@
             onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'leaderboard'), (snap) => {
               const items = [];
               snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-              leaderboardData = items;
-              renderLeaderboard();
+              mergeLeaderboardRows(items);
             }, (err) => console.warn('LB error:', err));
           }
         }
@@ -658,21 +641,20 @@
 
     async function saveScoreToLeaderboard(playerName, score, streak, modeKey) {
       if (!playerName) return false;
+      const safeScore = Math.max(0, Math.min(Number(score) || 0, 50000));
+      if (safeScore <= 0) return false;
+
       const record = {
         name: playerName,
-        score: Number(score),
-        streak: Number(streak),
+        email: playerProfile.email || '',
+        score: safeScore,
+        streak: Number(streak) || 0,
         mode: modeKey,
         modeName: MODES[modeKey]?.title || 'الكل',
         updatedAt: Date.now()
       };
-      const idx = leaderboardData.findIndex(x => x.name === playerName && x.mode === modeKey);
-      if (idx >= 0) {
-        if (score > (leaderboardData[idx].score || 0)) leaderboardData[idx] = { ...leaderboardData[idx], ...record };
-      } else {
-        leaderboardData.push({ id: `${playerName}_${modeKey}`, ...record });
-      }
-      renderLeaderboard();
+
+      mergeLeaderboardRows([{ id: `${playerName}_${modeKey}`, ...record }]);
 
       if (db && fbUser) {
         try {
@@ -683,7 +665,14 @@
     }
 
     // ---------------- SOUND ENGINE ----------------
-    let soundEnabled = true, audioCtx = null;
+    let soundEnabled = localStorage.getItem(STORAGE_KEYS.sound) !== 'off';
+    let audioCtx = null;
+
+    function syncSoundIcon() {
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+    }
+
     function playTone(freq, dur = 0.12, type = 'sine', vol = 0.08, delay = 0) {
       if (!soundEnabled) return;
       try {
@@ -707,36 +696,17 @@
 
     window.toggleSound = function () {
       soundEnabled = !soundEnabled;
-      document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
-      document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+      localStorage.setItem(STORAGE_KEYS.sound, soundEnabled ? 'on' : 'off');
+      syncSoundIcon();
       if (soundEnabled) playClick();
     };
 
-    // ---------------- INTERACTIVE PERSONALITY PHRASES ----------------
-    const WIN_PHRASES = [
-      "فنان يالمحنك 🔥",
-      "رهيييب! 🚀",
-      "أسطورة مارفل 👑",
-      "أنت Super ⚡",
-      "يا سلام عليك، ما ينلعب عليك!",
-      "دماغك شغال صح 🎯",
-      "وحش المالتيفيرس! 🌀",
-      "توني ستارك فخور فيك 🦾"
-    ];
-    const LOSS_PHRASES = [
-      "يا اللاربر 😂",
-      "يا هطفف 🤦‍♂️",
-      "يالسبك العب زين!",
-      "ياخي لا تجلطني 💀",
-      "افا بس، واضح إنك تشوف دي سي!",
-      "راجع أفلامك يا كابتن! 🛡️",
-      "ثانوس صفقك بسهولة 😭"
-    ];
+    const WIN_PHRASES = ["فنان يالمحنك 🔥", "رهيييب! 🚀", "أسطورة مارفل 👑", "أنت Super ⚡", "يا سلام عليك، ما ينلعب عليك!", "دماغك شغال صح 🎯", "وحش المالتيفيرس! 🌀", "توني ستارك فخور فيك 🦾"];
+    const LOSS_PHRASES = ["يا اللاربر 😂", "يا هطفف 🤦‍♂️", "يالسبك العب زين!", "ياخي لا تجلطني 💀", "افا بس، واضح إنك تشوف دي سي!", "راجع أفلامك يا كابتن! 🛡️", "ثانوس صفقك بسهولة 😭"];
     const randomItem = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-    // ---------------- MARVEL DATABASE (70+ Movies & Series) ----------------
+    // ---------------- MARVEL DATABASE ----------------
     const MARVEL_DB = [
-      // MCU MOVIES
       { title: "Avengers: Endgame", arTitle: "أڤنجرز: نهاية اللعبة", year: 2019, franchise: "MCU", type: "movie", boxOffice: 2799, tickets: 295, budget: 356, rating: 8.4, colors: ["#2e1065", "#7c3aed", "#facc15"], emblem: "infinity" },
       { title: "Avengers: Infinity War", arTitle: "أڤنجرز: الحرب الأبدية", year: 2018, franchise: "MCU", type: "movie", boxOffice: 2052, tickets: 218, budget: 325, rating: 8.4, colors: ["#78350f", "#b45309", "#fde047"], emblem: "infinity" },
       { title: "Spider-Man: No Way Home", arTitle: "سبايدرمان: لا عودة للمنزل", year: 2021, franchise: "MCU", type: "movie", boxOffice: 1922, tickets: 198, budget: 200, rating: 8.2, colors: ["#991b1b", "#1d4ed8", "#fca5a5"], emblem: "spider" },
@@ -772,8 +742,6 @@
       { title: "Captain America: The First Avenger", arTitle: "كابتن أمريكا: المنتقم الأول", year: 2011, franchise: "MCU", type: "movie", boxOffice: 370, tickets: 47, budget: 140, rating: 6.9, colors: ["#1e3a8a", "#2563eb", "#fca5a5"], emblem: "shield" },
       { title: "The Incredible Hulk", arTitle: "هالك المذهل (2008)", year: 2008, franchise: "MCU", type: "movie", boxOffice: 265, tickets: 36, budget: 150, rating: 6.6, colors: ["#065f46", "#047857", "#6ee7b7"], emblem: "claw" },
       { title: "The Marvels", arTitle: "ذا مارفلز", year: 2023, franchise: "MCU", type: "movie", boxOffice: 206, tickets: 20, budget: 274, rating: 5.5, colors: ["#312e81", "#be185d", "#fde047"], emblem: "star" },
-
-      // SONY SPIDER-MAN & MARVEL
       { title: "Spider-Man 3 (Tobey)", arTitle: "سبايدرمان 3 (توبي)", year: 2007, franchise: "سوني سبايدرمان", type: "movie", boxOffice: 894, tickets: 129, budget: 258, rating: 6.3, colors: ["#18181b", "#3f3f46", "#e4e4e7"], emblem: "spider" },
       { title: "Spider-Man (Tobey)", arTitle: "سبايدرمان 2002 (توبي)", year: 2002, franchise: "سوني سبايدرمان", type: "movie", boxOffice: 825, tickets: 141, budget: 139, rating: 7.4, colors: ["#b91c1c", "#1d4ed8", "#fca5a5"], emblem: "spider" },
       { title: "Spider-Man 2 (Tobey)", arTitle: "سبايدرمان 2 (توبي)", year: 2004, franchise: "سوني سبايدرمان", type: "movie", boxOffice: 789, tickets: 126, budget: 200, rating: 7.5, colors: ["#991b1b", "#1e3a8a", "#fdba74"], emblem: "spider" },
@@ -786,112 +754,70 @@
       { title: "Spider-Man: Into the Spider-Verse", arTitle: "سبايدرمان: في عالم العنكبوت", year: 2018, franchise: "سوني سبايدرمان", type: "movie", boxOffice: 384, tickets: 41, budget: 90, rating: 8.4, colors: ["#312e81", "#be123c", "#67e8f9"], emblem: "spider" },
       { title: "Morbius", arTitle: "موربيوس", year: 2022, franchise: "سوني مارفل", type: "movie", boxOffice: 167, tickets: 17, budget: 75, rating: 5.1, colors: ["#134e4a", "#0f172a", "#fb7185"], emblem: "claw" },
       { title: "Madame Web", arTitle: "مدام ويب", year: 2024, franchise: "سوني مارفل", type: "movie", boxOffice: 100, tickets: 9, budget: 80, rating: 4.0, colors: ["#4c1d95", "#881337", "#f472b6"], emblem: "spider" },
-
-      // X-MEN / FOX / LEGACY
       { title: "Deadpool 2", arTitle: "ديدبول 2", year: 2018, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 785, tickets: 84, budget: 110, rating: 7.6, colors: ["#991b1b", "#27272a", "#f87171"], emblem: "x" },
       { title: "Deadpool", arTitle: "ديدبول", year: 2016, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 782, tickets: 89, budget: 58, rating: 8.0, colors: ["#b91c1c", "#18181b", "#fca5a5"], emblem: "x" },
       { title: "X-Men: Days of Future Past", arTitle: "إكس-من: أيام المستقبل الماضي", year: 2014, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 746, tickets: 88, budget: 200, rating: 7.9, colors: ["#1e3a8a", "#475569", "#fbbf24"], emblem: "x" },
       { title: "Logan", arTitle: "لوغان", year: 2017, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 619, tickets: 68, budget: 97, rating: 8.1, colors: ["#44403c", "#92400e", "#e7e5e4"], emblem: "claw" },
-      { title: "X-Men: Apocalypse", arTitle: "إكس-من: نهاية العالم", year: 2016, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 543, tickets: 62, budget: 178, rating: 6.8, colors: ["#1e40af", "#581c87", "#93c5fd"], emblem: "x" },
-      { title: "X-Men: The Last Stand", arTitle: "إكس-من: الوقفة الأخيرة", year: 2006, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 460, tickets: 69, budget: 210, rating: 6.6, colors: ["#9a3412", "#292524", "#fdba74"], emblem: "x" },
-      { title: "The Wolverine", arTitle: "ذا وولفرين (2013)", year: 2013, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 414, tickets: 49, budget: 120, rating: 6.7, colors: ["#7f1d1d", "#27272a", "#fcd34d"], emblem: "claw" },
-      { title: "X2: X-Men United", arTitle: "إكس 2", year: 2003, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 407, tickets: 67, budget: 110, rating: 7.4, colors: ["#1e3a8a", "#0f172a", "#93c5fd"], emblem: "x" },
-      { title: "X-Men: First Class", arTitle: "إكس-من: الدرجة الأولى", year: 2011, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 352, tickets: 44, budget: 160, rating: 7.7, colors: ["#1e3a8a", "#b45309", "#fde047"], emblem: "x" },
-      { title: "Fantastic Four (2005)", arTitle: "الأربعة المذهلون (2005)", year: 2005, franchise: "كلاسيكي", type: "movie", boxOffice: 333, tickets: 52, budget: 100, rating: 5.7, colors: ["#0284c7", "#1e3a8a", "#bae6fd"], emblem: "star" },
-      { title: "X-Men (2000)", arTitle: "إكس-من (2000)", year: 2000, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 296, tickets: 55, budget: 75, rating: 7.3, colors: ["#1e293b", "#334155", "#38bdf8"], emblem: "x" },
-      { title: "Dark Phoenix", arTitle: "دارك فينيكس", year: 2019, franchise: "إكس-من / فوكس", type: "movie", boxOffice: 252, tickets: 27, budget: 200, rating: 5.7, colors: ["#9a3412", "#7f1d1d", "#fcd34d"], emblem: "x" },
-      { title: "Ghost Rider", arTitle: "غوست رايدر", year: 2007, franchise: "كلاسيكي", type: "movie", boxOffice: 228, tickets: 33, budget: 110, rating: 5.3, colors: ["#c2410c", "#1c1917", "#fdba74"], emblem: "lightning" },
-      { title: "Daredevil (2003)", arTitle: "ديرديفل (2003)", year: 2003, franchise: "كلاسيكي", type: "movie", boxOffice: 179, tickets: 29, budget: 78, rating: 5.3, colors: ["#991b1b", "#1c1917", "#f87171"], emblem: "shield" },
-      { title: "Fantastic Four (2015)", arTitle: "الأربعة المذهلون (2015)", year: 2015, franchise: "كلاسيكي", type: "movie", boxOffice: 167, tickets: 19, budget: 120, rating: 4.3, colors: ["#1e293b", "#0f172a", "#94a3b8"], emblem: "star" },
-      { title: "Blade II", arTitle: "بليد 2", year: 2002, franchise: "كلاسيكي", type: "movie", boxOffice: 155, tickets: 27, budget: 54, rating: 6.7, colors: ["#7f1d1d", "#09090b", "#fca5a5"], emblem: "claw" },
-      { title: "Blade (1998)", arTitle: "بليد (1998)", year: 1998, franchise: "كلاسيكي", type: "movie", boxOffice: 131, tickets: 28, budget: 45, rating: 7.1, colors: ["#450a0a", "#18181b", "#f87171"], emblem: "claw" },
-
-      // MARVEL SERIES
       { title: "X-Men '97", arTitle: "مسلسل إكس-من 97", year: 2024, franchise: "مسلسلات مارفل", type: "series", rating: 8.8, colors: ["#1d4ed8", "#d97706", "#fde047"], emblem: "x" },
       { title: "Daredevil (Netflix)", arTitle: "مسلسل ديرديفل (نتفليكس)", year: 2015, franchise: "مسلسلات مارفل", type: "series", rating: 8.6, colors: ["#991b1b", "#18181b", "#f87171"], emblem: "tv" },
       { title: "The Punisher", arTitle: "مسلسل ذا بانشر", year: 2017, franchise: "مسلسلات مارفل", type: "series", rating: 8.4, colors: ["#27272a", "#0f172a", "#f8fafc"], emblem: "tv" },
       { title: "Loki", arTitle: "مسلسل لوكي", year: 2021, franchise: "مسلسلات مارفل", type: "series", rating: 8.2, colors: ["#065f46", "#047857", "#fcd34d"], emblem: "mystic" },
       { title: "Daredevil: Born Again", arTitle: "ديرديفل: بورن أغين", year: 2025, franchise: "مسلسلات مارفل", type: "series", rating: 8.1, colors: ["#b91c1c", "#1c1917", "#fca5a5"], emblem: "tv" },
       { title: "WandaVision", arTitle: "مسلسل واندا فيجن", year: 2021, franchise: "مسلسلات مارفل", type: "series", rating: 7.9, colors: ["#9d174d", "#581c87", "#f9a8d4"], emblem: "mystic" },
-      { title: "Jessica Jones", arTitle: "مسلسل جيسيكا جونز", year: 2015, franchise: "مسلسلات مارفل", type: "series", rating: 7.9, colors: ["#6b21a8", "#1e3a8a", "#d8b4fe"], emblem: "tv" },
-      { title: "Hawkeye", arTitle: "مسلسل هوك آي", year: 2021, franchise: "مسلسلات مارفل", type: "series", rating: 7.5, colors: ["#581c87", "#312e81", "#c4b5fd"], emblem: "star" },
-      { title: "What If...?", arTitle: "مسلسل ماذا لو...؟", year: 2021, franchise: "مسلسلات مارفل", type: "series", rating: 7.4, colors: ["#1d4ed8", "#0369a1", "#7dd3fc"], emblem: "infinity" },
       { title: "Moon Knight", arTitle: "مسلسل مون نايت", year: 2022, franchise: "مسلسلات مارفل", type: "series", rating: 7.3, colors: ["#1e3a8a", "#475569", "#f1f5f9"], emblem: "mystic" },
-      { title: "Agatha All Along", arTitle: "أغاثا طوال الوقت", year: 2024, franchise: "مسلسلات مارفل", type: "series", rating: 7.2, colors: ["#6b21a8", "#1e1b4b", "#f0abfc"], emblem: "mystic" },
-      { title: "Luke Cage", arTitle: "مسلسل لوك كيج", year: 2016, franchise: "مسلسلات مارفل", type: "series", rating: 7.2, colors: ["#92400e", "#1c1917", "#fde047"], emblem: "tv" },
-      { title: "The Falcon & Winter Soldier", arTitle: "فالكون وجندي الشتاء", year: 2021, franchise: "مسلسلات مارفل", type: "series", rating: 7.1, colors: ["#1d4ed8", "#1e293b", "#fca5a5"], emblem: "shield" },
-      { title: "Secret Invasion", arTitle: "الغزو السري", year: 2023, franchise: "مسلسلات مارفل", type: "series", rating: 5.9, colors: ["#065f46", "#18181b", "#6ee7b7"], emblem: "tv" },
       { title: "She-Hulk", arTitle: "مسلسل شي هالك", year: 2022, franchise: "مسلسلات مارفل", type: "series", rating: 5.2, colors: ["#15803d", "#312e81", "#86efac"], emblem: "tv" }
     ];
 
     const EMBLEMS = {
-      infinity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>`,
-      spider: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><circle cx="12" cy="11" r="3"/><path d="M12 14v5M9 9L5 5M15 9l4-4M9 12l-5 1M15 12l5 1M9 14l-4 5M15 14l4 5"/></svg>`,
-      avengers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><circle cx="12" cy="12" r="9"/><path d="M9 17l4-11 4 11M10.5 13h5"/></svg>`,
-      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 9l.8 2.2H15l-1.8 1.3.7 2.2L12 13.4l-1.9 1.3.7-2.2L9 11.2h2.2z"/></svg>`,
-      arc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><polygon points="12 3 21 19 3 19"/><circle cx="12" cy="13" r="2.5"/></svg>`,
-      claw: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-11 h-11 sm:w-13 sm:h-13"><path d="M6 4l4 16M12 3l1 18M18 4l-3 16"/></svg>`,
-      mystic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-11 h-11 sm:w-13 sm:h-13"><circle cx="12" cy="12" r="9"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2.5"/></svg>`,
-      lightning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>`,
-      x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-11 h-11 sm:w-13 sm:h-13"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>`,
-      tv: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11 sm:w-13 sm:h-13"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M12 18v3"/></svg>`
+      infinity: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"/></svg>`,
+      spider: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><circle cx="12" cy="11" r="3"/><path d="M12 14v5M9 9L5 5M15 9l4-4M9 12l-5 1M15 12l5 1M9 14l-4 5M15 14l4 5"/></svg>`,
+      avengers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><circle cx="12" cy="12" r="9"/><path d="M9 17l4-11 4 11M10.5 13h5"/></svg>`,
+      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>`,
+      arc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><polygon points="12 3 21 19 3 19"/><circle cx="12" cy="13" r="2.5"/></svg>`,
+      claw: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-11 h-11"><path d="M6 4l4 16M12 3l1 18M18 4l-3 16"/></svg>`,
+      mystic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-11 h-11"><circle cx="12" cy="12" r="9"/><rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)"/></svg>`,
+      lightning: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      star: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>`,
+      x: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-11 h-11"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg>`,
+      tv: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-11 h-11"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 21h8M12 18v3"/></svg>`
     };
 
     const MODES = {
-      boxOffice: {
-        title: "إيرادات شباك التذاكر",
-        theme: "theme-boxOffice",
-        icon: "💰",
-        field: "boxOffice",
-        label: "إيرادات شباك التذاكر",
-        format: (v) => v >= 1000 ? `$${(v / 1000).toFixed(3)}B` : `$${Math.round(v)}M`,
-        pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.boxOffice)
-      },
-      tickets: {
-        title: "مبيعات التذاكر التقديرية",
-        theme: "theme-tickets",
-        icon: "🎟️",
-        field: "tickets",
-        label: "تذكرة مباعة (تقديرياً)",
-        format: (v) => `${Math.round(v)} مليون`,
-        pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.tickets)
-      },
-      rating: {
-        title: "تقييم الجمهور (IMDb)",
-        theme: "theme-rating",
-        icon: "⭐",
-        field: "rating",
-        label: "تقييم الجمهور",
-        format: (v) => `${Number(v).toFixed(1)} / 10`,
-        pool: () => MARVEL_DB.filter(x => x.rating)
-      },
-      mixed: {
-        title: "المسلسلات والكل",
-        theme: "theme-mixed",
-        icon: "📺",
-        field: "rating",
-        label: "تقييم الجمهور",
-        format: (v) => `${Number(v).toFixed(1)} / 10`,
-        pool: () => MARVEL_DB.filter(x => x.type === 'series' || x.rating >= 6.8)
-      },
-      budget: {
-        title: "الميزانية الإنتاجية",
-        theme: "theme-budget",
-        icon: "🎬",
-        field: "budget",
-        label: "الميزانية الإنتاجية",
-        format: (v) => `$${Math.round(v)}M`,
-        pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.budget)
-      }
+      boxOffice: { title: "إيرادات شباك التذاكر", theme: "theme-boxOffice", icon: "💰", field: "boxOffice", label: "إيرادات شباك التذاكر", format: (v) => v >= 1000 ? `$${(v / 1000).toFixed(3)}B` : `$${Math.round(v)}M`, pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.boxOffice) },
+      tickets: { title: "مبيعات التذاكر التقديرية", theme: "theme-tickets", icon: "🎟️", field: "tickets", label: "تذكرة مباعة (تقديرياً)", format: (v) => `${Math.round(v)} مليون`, pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.tickets) },
+      rating: { title: "تقييم الجمهور (IMDb)", theme: "theme-rating", icon: "⭐", field: "rating", label: "تقييم الجمهور", format: (v) => `${Number(v).toFixed(1)} / 10`, pool: () => MARVEL_DB.filter(x => x.rating) },
+      mixed: { title: "المسلسلات والكل", theme: "theme-mixed", icon: "📺", field: "rating", label: "تقييم الجمهور", format: (v) => `${Number(v).toFixed(1)} / 10`, pool: () => MARVEL_DB.filter(x => x.type === 'series' || x.rating >= 6.8) },
+      budget: { title: "الميزانية الإنتاجية", theme: "theme-budget", icon: "🎬", field: "budget", label: "الميزانية الإنتاجية", format: (v) => `$${Math.round(v)}M`, pool: () => MARVEL_DB.filter(x => x.type === 'movie' && x.budget) }
     };
 
-    // ---------------- ACCOUNT & FULL-SCREEN LOGIN ----------------
-    let playerProfile = {
+    const DEFAULT_PROFILE = {
       isLoggedIn: false,
       name: '',
-      bestScores: { boxOffice: 0, tickets: 0, rating: 0, mixed: 0, budget: 0 }
+      email: '',
+      bestScores: { boxOffice: 0, tickets: 0, rating: 0, mixed: 0, budget: 0 },
+      bestStreak: 0
     };
+
+    let playerProfile = { ...DEFAULT_PROFILE, bestScores: { ...DEFAULT_PROFILE.bestScores } };
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || 'null');
+        if (saved && typeof saved === 'object') {
+          playerProfile = {
+            ...DEFAULT_PROFILE,
+            ...saved,
+            bestScores: { ...DEFAULT_PROFILE.bestScores, ...(saved.bestScores || {}) }
+          };
+        }
+      } catch (_) {}
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(playerProfile));
+      } catch (_) {}
+    }
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
@@ -919,6 +845,7 @@
         activeBox.classList.remove('hidden');
         formBox.classList.add('hidden');
         document.getElementById('activeUserDisplay').textContent = playerProfile.name;
+        document.getElementById('activeEmailDisplay').textContent = playerProfile.email || '';
       } else {
         dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0';
         label.textContent = 'تسجيل الدخول';
@@ -945,31 +872,33 @@
       document.getElementById('appMain').classList.add('hidden');
       document.getElementById('appFooter').classList.add('hidden');
       document.getElementById('loginScreen').classList.remove('hidden');
+      document.getElementById('loginNameInput').value = playerProfile.name || '';
+      document.getElementById('loginEmailInput').value = playerProfile.email || '';
       updateAccountUI();
     };
 
-    window.enterHomeFromLogin = function () {
-      playClick();
-      enterApp();
-    };
+    window.enterHomeFromLogin = function () { playClick(); enterApp(); };
 
     window.loginFromEntry = function () {
       const name = document.getElementById('loginNameInput').value.trim();
+      const email = document.getElementById('loginEmailInput').value.trim();
       if (name.length < 2) {
         showToast('⚠️ اكتب اسمك (حرفين على الأقل) لدخول الصدارة');
         return;
       }
       playerProfile.isLoggedIn = true;
       playerProfile.name = name;
+      playerProfile.email = email;
+      saveProfile();
       updateAccountUI();
       playCorrect();
-      showToast(`✅ حياك الله يا ${name}! جاهز تدخل الصدارة؟`);
+      showToast(`✅ حياك الله يا ${name}! تم حفظ حسابك`);
       enterApp();
     };
 
     window.guestFromEntry = function () {
       playerProfile.isLoggedIn = false;
-      playerProfile.name = '';
+      saveProfile();
       updateAccountUI();
       playClick();
       showToast('👤 دخلت كضيف — تقدر تسجّل دخولك بأي وقت من الأعلى!');
@@ -978,9 +907,41 @@
 
     window.logoutAccount = function () {
       playerProfile.isLoggedIn = false;
-      playerProfile.name = '';
+      saveProfile();
       updateAccountUI();
       showToast('تم تسجيل الخروج.');
+    };
+
+    // ---------------- EXIT CATEGORY FLOW ----------------
+    window.requestExitCategory = function () {
+      playClick();
+      const m = document.getElementById('exitCategoryModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    };
+
+    window.closeExitCategoryModal = function () {
+      const m = document.getElementById('exitCategoryModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    };
+
+    window.confirmExitCategory = async function (shouldSave) {
+      closeExitCategoryModal();
+      isLocked = true;
+      if (shouldSave && score > 0) {
+        if (score > (playerProfile.bestScores[currentMode] || 0)) playerProfile.bestScores[currentMode] = score;
+        if (maxStreak > (playerProfile.bestStreak || 0)) playerProfile.bestStreak = maxStreak;
+        saveProfile();
+        if (playerProfile.isLoggedIn) {
+          await saveScoreToLeaderboard(playerProfile.name, score, maxStreak, currentMode);
+          showToast(`✅ تم حفظ ${score} نقطة في الصدارة`);
+        } else {
+          showToast('💾 تم حفظ رقمك محلياً على جهازك');
+        }
+      }
+      score = 0; streak = 0; maxStreak = 0;
+      goHome();
     };
 
     // ---------------- LEADERBOARD ----------------
@@ -1044,13 +1005,10 @@
       }).join('');
     }
 
-    // ---------------- SHUFFLE DECK SYSTEM (NO REPEATS) ----------------
+    // ---------------- DECK SYSTEM ----------------
     let currentMode = 'boxOffice';
-    let deck = [];
-    let deckIndex = 0;
-    let cycleNumber = 1;
-    let currentItem = null;
-    let challengerItem = null;
+    let deck = [], deckIndex = 0, cycleNumber = 1;
+    let currentItem = null, challengerItem = null;
     let score = 0, streak = 0, maxStreak = 0, isLocked = false;
 
     function shuffleArray(arr) {
@@ -1067,8 +1025,7 @@
       if (excludeTitle && fresh[0]?.title === excludeTitle && fresh.length > 1) {
         [fresh[0], fresh[fresh.length - 1]] = [fresh[fresh.length - 1], fresh[0]];
       }
-      deck = fresh;
-      deckIndex = 0;
+      deck = fresh; deckIndex = 0;
     }
 
     function drawFromDeck(excludeItem = null) {
@@ -1076,21 +1033,14 @@
         cycleNumber += 1;
         buildNewDeck(excludeItem?.title || null);
         playFanfare();
-        showCommentary(`🎉 خلّصت كل مراحل التصنيف! بدأنا دورة جديدة #${cycleNumber} بأسئلة مخلوطة`, 'win');
+        showCommentary(`🎉 خلّصت كل مراحل التصنيف! بدأنا دورة جديدة #${cycleNumber}`, 'win');
       }
       const next = deck[deckIndex++];
-      if (excludeItem && next.title === excludeItem.title) {
-        return drawFromDeck(excludeItem);
-      }
+      if (excludeItem && next.title === excludeItem.title) return drawFromDeck(excludeItem);
       return next;
     }
 
-    function getStreakMultiplier(s) {
-      if (s >= 10) return 4;
-      if (s >= 6) return 3;
-      if (s >= 3) return 2;
-      return 1;
-    }
+    const getStreakMultiplier = (s) => s >= 10 ? 4 : s >= 6 ? 3 : s >= 3 ? 2 : 1;
 
     function showCommentary(text, type = 'win') {
       const el = document.getElementById('commentaryBanner');
@@ -1101,9 +1051,7 @@
       el.classList.remove('hidden');
     }
 
-    function hideCommentary() {
-      document.getElementById('commentaryBanner').classList.add('hidden');
-    }
+    const hideCommentary = () => document.getElementById('commentaryBanner').classList.add('hidden');
 
     function refreshHomeBestScores() {
       Object.keys(MODES).forEach(m => {
@@ -1118,6 +1066,7 @@
       const inGame = screenId === 'gameScreen';
       document.getElementById('headerStats').classList.toggle('hidden', !inGame);
       document.getElementById('headerStats').classList.toggle('flex', inGame);
+      document.getElementById('exitCategoryBtn').classList.toggle('hidden', !inGame);
       document.getElementById('homeBtn').classList.toggle('hidden', !inGame);
     }
 
@@ -1199,7 +1148,7 @@
           <span class="text-[11px] font-bold text-white/85 bg-black/35 px-2 py-0.5 rounded-full">${currentItem.year} • ${t1}</span>
         </div>
         <div class="my-4 flex flex-col items-center text-center">
-          <div class="mb-2.5 drop-shadow-[0_0_16px_rgba(255,255,255,0.25)]" style="color:${currentItem.colors[2]}">${EMBLEMS[currentItem.emblem] || EMBLEMS.star}</div>
+          <div class="mb-2.5" style="color:${currentItem.colors[2]}">${EMBLEMS[currentItem.emblem] || EMBLEMS.star}</div>
           <h3 class="font-changa font-extrabold text-xl sm:text-2xl text-white leading-tight">${currentItem.arTitle}</h3>
           <p class="text-[11px] text-white/75 font-semibold mt-0.5">${currentItem.title}</p>
         </div>
@@ -1215,7 +1164,7 @@
           <span class="text-[11px] font-bold text-white/85 bg-black/35 px-2 py-0.5 rounded-full">${challengerItem.year} • ${t2}</span>
         </div>
         <div class="my-4 flex flex-col items-center text-center">
-          <div class="mb-2.5 drop-shadow-[0_0_16px_rgba(255,255,255,0.25)]" style="color:${challengerItem.colors[2]}">${EMBLEMS[challengerItem.emblem] || EMBLEMS.star}</div>
+          <div class="mb-2.5" style="color:${challengerItem.colors[2]}">${EMBLEMS[challengerItem.emblem] || EMBLEMS.star}</div>
           <h3 class="font-changa font-extrabold text-xl sm:text-2xl text-white leading-tight">${challengerItem.arTitle}</h3>
           <p class="text-[11px] text-white/75 font-semibold mt-0.5">${challengerItem.title}</p>
         </div>
@@ -1291,9 +1240,11 @@
         if (isCorrect) {
           streak += 1;
           if (streak > maxStreak) maxStreak = streak;
+          if (maxStreak > (playerProfile.bestStreak || 0)) playerProfile.bestStreak = maxStreak;
           const mult = getStreakMultiplier(streak);
           score += 10 * mult;
           if (score > (playerProfile.bestScores[currentMode] || 0)) playerProfile.bestScores[currentMode] = score;
+          saveProfile();
 
           playCorrect();
           spawnConfetti();
@@ -1346,6 +1297,7 @@
 
     async function showGameOver(curVal, chalVal, roast) {
       const cfg = MODES[currentMode];
+      saveProfile();
       document.getElementById('gameOverRoast').textContent = roast || randomItem(LOSS_PHRASES);
       document.getElementById('finalScore').textContent = score;
       document.getElementById('finalStreak').textContent = maxStreak;
@@ -1371,10 +1323,11 @@
       showScreen('gameOverScreen');
     }
 
-    // Boot
+    window.addEventListener('beforeunload', saveProfile);
+    loadProfile();
+    syncSoundIcon();
     updateAccountUI();
     initFirebase();
   </script>
 </body>
 </html>
-```
