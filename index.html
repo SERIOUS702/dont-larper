@@ -246,19 +246,19 @@
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-xl glass border border-amber-400/50 text-xs sm:text-sm font-bold text-white shadow-2xl text-center max-w-[90vw]"></div>
 
   <!-- ================= EXIT CATEGORY MODAL ================= -->
-  <div id="exitCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass rounded-3xl w-full max-w-sm p-5 border border-red-400/40 shadow-2xl pop-in text-center">
+  <div id="exitCategoryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-sm mx-auto my-auto p-5 border border-red-400/40 shadow-2xl pop-in text-center overflow-hidden">
       <div class="text-3xl mb-1.5">🚪</div>
       <h3 class="font-changa font-extrabold text-lg text-white mb-1">تبي تطلع من الكاتاقوري؟</h3>
       <p class="text-xs text-slate-300 mb-4">تقدر تحفظ نقاطك الحالية في الصدارة قبل الرجوع للقائمة.</p>
-      <div class="flex flex-col gap-2">
-        <button onclick="confirmExitCategory(true)" class="btn-luxury w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-xs sm:text-sm">
+      <div class="flex flex-col gap-2 w-full">
+        <button onclick="confirmExitCategory(true)" class="btn-luxury w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-bold text-xs sm:text-sm whitespace-nowrap">
           حفظ النتيجة والخروج ✓
         </button>
-        <button onclick="confirmExitCategory(false)" class="btn-luxury w-full py-2.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 font-bold text-xs sm:text-sm">
+        <button onclick="confirmExitCategory(false)" class="btn-luxury w-full py-2.5 px-3 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 font-bold text-xs sm:text-sm whitespace-nowrap">
           خروج بدون حفظ
         </button>
-        <button onclick="closeExitCategoryModal()" class="btn-luxury w-full py-2 rounded-xl glass-light text-slate-200 font-bold text-xs">
+        <button onclick="closeExitCategoryModal()" class="btn-luxury w-full py-2 px-3 rounded-xl glass-light text-slate-200 font-bold text-xs whitespace-nowrap">
           إلغاء
         </button>
       </div>
@@ -547,8 +547,8 @@
   </footer>
 
   <!-- ================= LEADERBOARD MODAL ================= -->
-  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm">
-    <div class="glass rounded-3xl w-full max-w-xl p-5 border border-amber-400/40 shadow-2xl pop-in relative max-h-[85vh] flex flex-col">
+  <div id="leaderboardModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm overflow-y-auto">
+    <div class="glass rounded-3xl w-full max-w-xl mx-auto my-auto p-5 border border-amber-400/40 shadow-2xl pop-in relative max-h-[85vh] flex flex-col">
       <button onclick="closeLeaderboard()" class="absolute top-3.5 left-3.5 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-base">×</button>
 
       <div class="text-center mb-3">
