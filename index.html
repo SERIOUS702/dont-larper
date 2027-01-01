@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't لاربر | أعلى أو أقل - نسخة مارفل | SERIOUS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Changa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            changa: ['Changa', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --theme-bg-1: #2b0910;
+      --theme-bg-2: #0f1b4c;
+      --theme-bg-3: #100818;
+      --theme-accent: #f5c518;
+      --theme-glow: rgba(226, 54, 54, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      color: #f8fafc;
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background-color: #100918;
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--theme-bg-1), transparent 50%),
+        radial-gradient(circle at 85% 18%, var(--theme-bg-2), transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(245, 197, 24, 0.14), transparent 45%),
+        linear-gradient(160deg, var(--theme-bg-3) 0%, #140f24 55%, #0c1229 100%);
+      transition: background 0.6s ease;
+    }
+
+    .bg-comic {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .glass {
+      background: rgba(18, 22, 42, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fff3b0 0%, #facc15 50%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-marvel-gradient {
+      background: linear-gradient(135deg, #ff5f6d 0%, #e23636 45%, #facc15 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-luxury:hover { transform: translateY(-2px); }
+    .btn-luxury:active { transform: translateY(1px) scale(0.98); }
+
+    .poster-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .poster-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 30%, rgba(255, 255, 255, 0.11) 48%, transparent 65%);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+      pointer-events: none;
+    }
+    .poster-card:hover::after { transform: translateX(100%); }
+
+    body.theme-home { --theme-bg-1: rgba(226, 54, 54, 0.34); --theme-bg-2: rgba(37, 99, 235, 0.34); --theme-bg-3: #170a1c; --theme-accent: #facc15; }
+    body.theme-boxOffice { --theme-bg-1: rgba(220, 38, 38, 0.42); --theme-bg-2: rgba(245, 158, 11, 0.32); --theme-bg-3: #2a070b; --theme-accent: #fbbf24; }
+    body.theme-tickets { --theme-bg-1: rgba(29, 78, 216, 0.44); --theme-bg-2: rgba(220, 38, 38, 0.30); --theme-bg-3: #091538; --theme-accent: #93c5fd; }
+    body.theme-rating { --theme-bg-1: rgba(2, 132, 199, 0.42); --theme-bg-2: rgba(250, 204, 21, 0.25); --theme-bg-3: #071936; --theme-accent: #38bdf8; }
+    body.theme-mixed { --theme-bg-1: rgba(147, 51, 234, 0.44); --theme-bg-2: rgba(225, 29, 72, 0.34); --theme-bg-3: #1e0836; --theme-accent: #f472b6; }
+    body.theme-budget { --theme-bg-1: rgba(5, 150, 105, 0.40); --theme-bg-2: rgba(126, 34, 206, 0.30); --theme-bg-3: #05261a; --theme-accent: #34d399; }
+
+    #exitCategoryModal {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      display: none;
+      align-items: center !important;
+      justify-content: center !important;
+      padding: 16px !important;
+      margin: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      top: 0 !important;
+      bottom: 0 !important;
+      transform: none !important;
+      z-index: 9998 !important;
+      overflow-y: auto !important;
+    }
+    #exitCategoryModal.flex { display: flex !important; }
+    #exitCategoryModal > div {
+      width: 100% !important;
+      max-width: 380px !important;
+      margin: 0 auto !important;
+      transform: none !important;
+      float: none !important;
+    }
+    #exitCategoryModal .exit-actions {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+      width: 100% !important;
+    }
+    #exitCategoryModal .exit-actions button {
+      width: 100% !important;
+      text-align: center !important;
+      display: block !important;
+    }
+
+    @keyframes vsPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 197, 24, 0.45), 0 0 22px rgba(0, 0, 0, 0.7); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 197, 24, 0), 0 0 30px rgba(226, 54, 54, 0.45); }
+    }
+    .vs-badge { animation: vsPulse 2.4s infinite; }
+
+    @keyframes fireGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(245, 197, 24, 0.35), 0 0 20px rgba(226, 54, 54, 0.25); }
+      50% { box-shadow: 0 0 18px rgba(245, 197, 24, 0.65), 0 0 32px rgba(226, 54, 54, 0.45); }
+    }
+    .streak-fire { animation: fireGlow 1.4s ease-in-out infinite; }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60%
